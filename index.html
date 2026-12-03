@@ -937,7 +937,11 @@
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify({
-          ...data,
+          'Nome': data.nome,
+          'E-mail': data.email,
+          'WhatsApp': data.whatsapp,
+          'Área de interesse': data.interesse,
+          _replyto: data.email,
           _subject: 'Novo lead (Processosnanet): ' + data.nome,
           _template: 'table'
         })
