@@ -139,6 +139,32 @@
   .metric strong{font-family:'Space Grotesk';font-size:20px}
   .up{color:#34D399}
 
+  /* Dashboards section */
+  #dashboards{border-top:1px solid var(--line)}
+  .dash-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+  .dash-grid > *{min-width:0}
+  .dash-title{font-size:clamp(30px,3.6vw,44px);margin-bottom:18px;text-wrap:balance}
+  .dash-lead{color:var(--muted);font-size:17px;margin-bottom:24px;max-width:520px}
+  .dash-checks{margin-bottom:32px}
+  .dash{display:block;width:100%;height:auto}
+  .dash text{font-family:'Inter',system-ui,sans-serif}
+  .dash .d-kick{font-size:8px;font-weight:700;letter-spacing:.14em;fill:#93C5FD}
+  .dash .d-h{font-size:13px;font-weight:700;fill:#fff}
+  .dash .d-sl{font-size:8px;font-weight:600;fill:#CBD5E1}
+  .dash .d-btn{font-size:8px;font-weight:600}
+  .dash .d-panel{fill:#fff;stroke:#E2E8F0}
+  .dash .d-t{font-size:9.5px;font-weight:700;fill:#1E293B}
+  .dash .d-l{font-size:8px;fill:#64748B}
+  .dash .d-big{font-size:17px;font-weight:700;fill:#1E3A6E;font-variant-numeric:tabular-nums}
+  .dash .d-mid{font-size:15px;font-weight:700;fill:#1E293B;font-variant-numeric:tabular-nums}
+  .dash .d-lg{font-size:8px;fill:#334155}
+  .dash .d-v{font-size:7.5px;font-weight:700;fill:#0F172A;font-variant-numeric:tabular-nums}
+  .dash .d-ax{font-size:7.5px;fill:#64748B}
+  .dash .cur{transition-property:transform;transition-timing-function:cubic-bezier(.45,.05,.25,1)}
+  .dash .rip{fill:none;stroke:#4F7CFF;stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center}
+  .dash .rip.go{animation:rip .45s ease-out}
+  .dash rect{transition:fill .2s ease}
+
   /* ---------- Sections ---------- */
   section{padding:110px 0;position:relative}
   .section-head{max-width:680px;margin-bottom:60px}
@@ -270,7 +296,7 @@
 
   /* Responsive */
   @media (max-width:980px){
-    .hero-grid,.cta-box,.faq-wrap{grid-template-columns:1fr}
+    .hero-grid,.cta-box,.faq-wrap,.dash-grid{grid-template-columns:1fr}
     .pillar-grid,.formats,.testi-grid,.problem-grid{grid-template-columns:1fr}
     .steps{grid-template-columns:1fr 1fr;gap:40px}
     .steps::before{display:none}
@@ -306,6 +332,7 @@
     </a>
     <div class="nav-links">
       <a href="#pilares">Pilares</a>
+      <a href="#dashboards">Dashboards</a>
       <a href="#metodo">Método</a>
       <a href="#formatos">Formatos</a>
       <a href="#faq">FAQ</a>
@@ -549,6 +576,107 @@
   </div>
 </section>
 
+<!-- DASHBOARDS -->
+<section id="dashboards">
+  <div class="container dash-grid">
+    <div class="reveal">
+      <div class="kicker">Dashboards estratégicos</div>
+      <h2 class="dash-title">Indicadores que mostram onde o processo <span class="grad-text">perde dinheiro</span>.</h2>
+      <p class="dash-lead">Além de mapear e automatizar, desenvolvemos dashboards de processos estratégicos: painéis interativos que transformam os dados da operação em decisões rápidas.</p>
+      <ul class="checks dash-checks">
+        <li>KPIs de custo, prazo, volume e qualidade por processo</li>
+        <li>Filtros por período, setor, unidade e responsável</li>
+        <li>Excel, Power BI ou Looker Studio, conforme a sua realidade</li>
+        <li>Atualização automática integrada às suas fontes de dados</li>
+      </ul>
+      <div class="hero-ctas">
+        <a href="#contato" class="btn btn-primary">Quero meu dashboard
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="https://www.youtube.com/watch?v=6prejYfTNAQ" target="_blank" rel="noopener" class="btn btn-ghost">Ver vídeo no YouTube ↗</a>
+      </div>
+    </div>
+
+    <div class="flow-card reveal">
+      <div class="rec">
+        <div class="rec-bar">
+          <div class="rec-dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></div>
+          <div class="rec-file"><span>Excel — </span><b>Dashboard_Prejuizos.xlsx</b></div>
+          <div class="rec-live" id="dLive">REC 00:00</div>
+        </div>
+        <div class="stage">
+          <svg class="dash" id="dash" viewBox="0 0 600 360" role="img" aria-label="Gravação de tela: dashboard interativo de prejuízos por setor e praça, com filtros de ano e mês sendo aplicados">
+            <defs>
+              <linearGradient id="dAreaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B82F6" stop-opacity=".28"/><stop offset="1" stop-color="#3B82F6" stop-opacity="0"/></linearGradient>
+            </defs>
+            <rect width="600" height="360" fill="#F1F4F9"/>
+
+            <!-- header + slicers -->
+            <rect x="8" y="8" width="584" height="46" rx="4" fill="#1E3A6E"/>
+            <text x="22" y="27" class="d-kick">QUADRO GERAL</text>
+            <text x="22" y="44" class="d-h">Dashboard de Prejuízos</text>
+            <rect x="268" y="13" width="78" height="36" rx="3" fill="#fff" fill-opacity=".08" stroke="#fff" stroke-opacity=".2"/>
+            <text x="274" y="24" class="d-sl">Ano</text>
+            <g id="dYears"></g>
+            <rect x="352" y="13" width="232" height="36" rx="3" fill="#fff" fill-opacity=".08" stroke="#fff" stroke-opacity=".2"/>
+            <text x="358" y="24" class="d-sl">Mês</text>
+            <g id="dMonths"></g>
+
+            <!-- panel A: KPIs -->
+            <rect x="8" y="60" width="168" height="126" rx="6" class="d-panel"/>
+            <text x="18" y="77" class="d-t">Prejuízos definitivos</text>
+            <text x="18" y="98" class="d-l">Valor total</text>
+            <text x="18" y="119" class="d-big" id="dTotal">R$ 0</text>
+            <text x="18" y="141" class="d-l">Casos ocorridos</text>
+            <text x="18" y="161" class="d-mid" id="dCasos">0</text>
+            <text x="18" y="178" class="d-l" id="dTicket">Ticket médio: R$ 0</text>
+
+            <!-- panel B: donut -->
+            <rect x="182" y="60" width="176" height="126" rx="6" class="d-panel"/>
+            <text x="192" y="77" class="d-t">Casos por setor</text>
+            <circle cx="230" cy="130" r="34" fill="none" stroke="#EEF2F7" stroke-width="14"/>
+            <g id="dDonut" transform="rotate(-90 230 130)"></g>
+            <text x="230" y="133" text-anchor="middle" class="d-mid" style="font-size:11px" id="dDonutC">0</text>
+            <g id="dLegend"></g>
+
+            <!-- panel C: columns -->
+            <rect x="364" y="60" width="228" height="126" rx="6" class="d-panel"/>
+            <text x="374" y="77" class="d-t">% do valor por setor</text>
+            <line x1="372" y1="168" x2="584" y2="168" stroke="#E2E8F0"/>
+            <g id="dCols"></g>
+
+            <!-- panel D: line -->
+            <rect x="8" y="192" width="300" height="160" rx="6" class="d-panel"/>
+            <text x="18" y="209" class="d-t">Valores R$ por setor</text>
+            <line x1="24" y1="322" x2="296" y2="322" stroke="#E2E8F0"/>
+            <path id="dArea" fill="url(#dAreaG)"/>
+            <path id="dLine" fill="none" stroke="#2563EB" stroke-width="2" stroke-linejoin="round"/>
+            <g id="dPts"></g>
+
+            <!-- panel E: horizontal bars -->
+            <rect x="314" y="192" width="278" height="160" rx="6" class="d-panel"/>
+            <text x="324" y="209" class="d-t">Praças com maiores prejuízos</text>
+            <g id="dBars"></g>
+
+            <!-- cursor -->
+            <circle class="rip" id="dRip" cx="0" cy="0" r="16"/>
+            <g id="dCur" class="cur" style="transform:translate(300px,250px)">
+              <path d="M0 0 L0 17 L4.6 12.8 L7.8 20 L10.6 18.8 L7.5 11.8 L13.5 11.8 Z" fill="#0F172A" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/>
+            </g>
+          </svg>
+        </div>
+        <div class="rec-status" id="dStatus">Abrindo o dashboard…</div>
+        <div class="rec-controls">
+          <svg viewBox="0 0 12 12"><path d="M2 1 L11 6 L2 11 Z"/></svg>
+          <span id="dTime">0:00</span>
+          <div class="rec-progress"><span id="dProg"></span></div>
+          <span id="dTot">0:32</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- METHOD -->
 <section id="metodo">
   <div class="container">
@@ -606,6 +734,7 @@
         <ul class="checks">
           <li>Projeto sob medida</li>
           <li>Implantação das automações</li>
+          <li>Dashboards de processos estratégicos</li>
           <li>Treinamento in-company</li>
         </ul>
         <a href="#contato" class="btn btn-ghost">Falar com consultor</a>
@@ -701,7 +830,7 @@
       <b class="logo-text">Processos<span>na</span>net</b>
     </a>
     <div class="foot-links">
-      <a href="#pilares">Pilares</a><a href="#metodo">Método</a><a href="#formatos">Formatos</a><a href="#contato">Contato</a>
+      <a href="#pilares">Pilares</a><a href="#dashboards">Dashboards</a><a href="#metodo">Método</a><a href="#formatos">Formatos</a><a href="#contato">Contato</a>
     </div>
     <span>© <span id="yr"></span> Processosnanet. Todos os direitos reservados.</span>
   </div>
@@ -913,6 +1042,215 @@
         stage.classList.add('fade'); await sleep(500);
         reset(); await moveTo(330, 190, 10);
         stage.classList.remove('fade');
+      }
+    })();
+  })();
+
+  // ---------- Gravação de tela: dashboard interativo ----------
+  (() => {
+    const $ = id => document.getElementById(id);
+    const NS = 'http://www.w3.org/2000/svg';
+    const svg = $('dash'); if (!svg) return;
+    const el = (tag, attrs, parent, text) => {
+      const n = document.createElementNS(NS, tag);
+      for (const k in attrs) n.setAttribute(k, attrs[k]);
+      if (text != null) n.textContent = text;
+      if (parent) parent.appendChild(n);
+      return n;
+    };
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+    const brl = v => 'R$ ' + Math.round(v).toLocaleString('pt-BR');
+    const kbrl = v => 'R$ ' + (v / 1000).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' mil';
+
+    const SET = ['Expedição', 'SAC', 'Logística', 'Agente', 'Faturamento', 'Comercial'];
+    const ABR = ['Exp', 'SAC', 'Log', 'Agt', 'Fat', 'Com'];
+    const COR = ['#F59E0B', '#EF4444', '#3B82F6', '#10B981', '#8B5CF6', '#64748B'];
+    const PRA = ['São Paulo', 'Rio de Janeiro', 'Belo Horizonte', 'Curitiba', 'Porto Alegre'];
+    const MES = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun'];
+    const MES_L = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho'];
+    const YRS = [2021, 2022];
+
+    // ---- dados de exemplo (determinísticos) ----
+    function data(y, m) {
+      let s = 1000 + y * 31 + m * 97;
+      const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+      const w = [1.3, 1.1, 1, .8, .6, .4];
+      const casos = SET.map((_, i) => Math.round((6 + r() * 30) * w[i]));
+      const vals = casos.map(c => c * (140 + r() * 260));
+      const total = vals.reduce((a, b) => a + b, 0);
+      const pw = PRA.map((_, i) => (1.6 - i * .28) * (.7 + r() * .6));
+      const ps = pw.reduce((a, b) => a + b, 0);
+      return { casos, vals, total, nCasos: casos.reduce((a, b) => a + b, 0), pracas: pw.map(p => total * .8 * p / ps) };
+    }
+
+    // ---- montar elementos ----
+    const yearsG = $('dYears'), monthsG = $('dMonths');
+    const yBtn = YRS.map((y, i) => {
+      const g = el('g', {}, yearsG);
+      const rc = el('rect', { x: 274 + i * 36, y: 29, width: 32, height: 14, rx: 2 }, g);
+      const t = el('text', { x: 290 + i * 36, y: 39, 'text-anchor': 'middle', class: 'd-btn' }, g, y);
+      return { rc, t, cx: 290 + i * 36, cy: 36 };
+    });
+    const mBtn = MES.map((m, i) => {
+      const g = el('g', {}, monthsG);
+      const rc = el('rect', { x: 358 + i * 37, y: 29, width: 34, height: 14, rx: 2 }, g);
+      const t = el('text', { x: 375 + i * 37, y: 39, 'text-anchor': 'middle', class: 'd-btn' }, g, m);
+      return { rc, t, cx: 375 + i * 37, cy: 36 };
+    });
+    const setSel = (arr, idx) => arr.forEach((b, i) => {
+      b.rc.setAttribute('fill', i === idx ? '#3B82F6' : '#E2E8F0');
+      b.rc.setAttribute('fill-opacity', i === idx ? 1 : .18);
+      b.t.setAttribute('fill', i === idx ? '#fff' : '#CBD5E1');
+    });
+
+    const C = 2 * Math.PI * 34;
+    const segs = SET.map((_, i) => el('circle', { cx: 230, cy: 130, r: 34, fill: 'none', stroke: COR[i], 'stroke-width': 14 }, $('dDonut')));
+    SET.forEach((s, i) => {
+      el('rect', { x: 280, y: 89 + i * 14, width: 7, height: 7, rx: 1.5, fill: COR[i] }, $('dLegend'));
+      el('text', { x: 291, y: 96 + i * 14, class: 'd-lg' }, $('dLegend'), s);
+    });
+
+    const cols = SET.map((_, i) => {
+      const x = 381 + i * 34.5;
+      const rc = el('rect', { x, y: 168, width: 20, height: 0, rx: 2, fill: i === 0 ? '#0EA5B7' : '#5EC8D6' }, $('dCols'));
+      const t = el('text', { x: x + 10, y: 164, 'text-anchor': 'middle', class: 'd-v' }, $('dCols'));
+      el('text', { x: x + 10, y: 180, 'text-anchor': 'middle', class: 'd-ax' }, $('dCols'), ABR[i]);
+      return { rc, t };
+    });
+
+    const PX = SET.map((_, i) => 44 + i * 49);
+    const pts = SET.map((s, i) => {
+      const c = el('circle', { cx: PX[i], cy: 322, r: 3.5, fill: '#fff', stroke: '#2563EB', 'stroke-width': 2 }, $('dPts'));
+      const tag = el('text', { x: PX[i], y: 300, 'text-anchor': 'middle', class: 'd-v' }, $('dPts'));
+      el('text', { x: PX[i], y: 337, 'text-anchor': 'middle', class: 'd-ax' }, $('dPts'), s);
+      return { c, tag };
+    });
+
+    const bars = PRA.map((p, i) => {
+      const cy = 233 + i * 24;
+      el('text', { x: 324, y: cy + 3.5, class: 'd-lg' }, $('dBars'), p);
+      el('rect', { x: 394, y: cy - 6, width: 136, height: 12, rx: 2, fill: '#F1F5F9' }, $('dBars'));
+      const rc = el('rect', { x: 394, y: cy - 6, width: 0, height: 12, rx: 2, fill: '#DC2626' }, $('dBars'));
+      const t = el('text', { x: 398, y: cy + 3.5, class: 'd-v' }, $('dBars'));
+      return { rc, t, cy };
+    });
+
+    // ---- desenhar estado (interpolável) ----
+    function paint(d) {
+      $('dTotal').textContent = brl(d.total);
+      $('dCasos').textContent = Math.round(d.nCasos);
+      $('dTicket').textContent = 'Ticket médio: ' + brl(d.total / Math.max(1, d.nCasos));
+      $('dDonutC').textContent = Math.round(d.nCasos);
+      let acc = 0;
+      segs.forEach((s, i) => {
+        const len = C * d.casos[i] / d.nCasos;
+        s.setAttribute('stroke-dasharray', `${Math.max(0, len - 1.2)} ${C}`);
+        s.setAttribute('stroke-dashoffset', -acc);
+        acc += len;
+      });
+      cols.forEach((c, i) => {
+        const pct = d.vals[i] / d.total, h = pct * 190;
+        c.rc.setAttribute('y', 168 - h); c.rc.setAttribute('height', h);
+        c.t.setAttribute('y', 164 - h); c.t.textContent = (pct * 100).toFixed(1).replace('.', ',') + '%';
+      });
+      const max = Math.max(...d.vals) * 1.1;
+      const Y = d.vals.map(v => 322 - v / max * 78);
+      const line = PX.map((x, i) => (i ? 'L' : 'M') + x + ' ' + Y[i].toFixed(1)).join(' ');
+      $('dLine').setAttribute('d', line);
+      $('dArea').setAttribute('d', line + ` L${PX[5]} 322 L${PX[0]} 322 Z`);
+      pts.forEach((p, i) => {
+        p.c.setAttribute('cy', Y[i]);
+        p.tag.setAttribute('y', Y[i] - 8); p.tag.textContent = kbrl(d.vals[i]);
+      });
+      const pm = Math.max(...d.pracas);
+      bars.forEach((b, i) => {
+        const w = d.pracas[i] / pm * 100;
+        b.rc.setAttribute('width', w);
+        b.t.setAttribute('x', 394 + w + 4); b.t.textContent = brl(d.pracas[i]);
+      });
+    }
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const mix = (a, b, t) => ({
+      total: lerp(a.total, b.total, t), nCasos: lerp(a.nCasos, b.nCasos, t),
+      casos: a.casos.map((v, i) => lerp(v, b.casos[i], t)),
+      vals: a.vals.map((v, i) => lerp(v, b.vals[i], t)),
+      pracas: a.pracas.map((v, i) => lerp(v, b.pracas[i], t))
+    });
+    let now = null;
+    function go(target, ms = 900) {
+      const from = now || mix(target, target, 0);
+      const t0 = performance.now();
+      return new Promise(res => {
+        (function f(t) {
+          const k = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - k, 3);
+          now = mix(from, target, e); paint(now);
+          k < 1 ? requestAnimationFrame(f) : res();
+        })(t0);
+      });
+    }
+
+    // ---- cursor ----
+    const cur = $('dCur'), rip = $('dRip');
+    let pos = [300, 250];
+    const moveTo = (x, y, ms = 650) => {
+      cur.style.transitionDuration = ms + 'ms';
+      cur.style.transform = `translate(${x}px,${y}px)`; pos = [x, y];
+      return sleep(ms + 50);
+    };
+    const click = async () => {
+      rip.setAttribute('cx', pos[0]); rip.setAttribute('cy', pos[1]);
+      rip.classList.remove('go'); rip.getBoundingClientRect(); rip.classList.add('go');
+      await sleep(180);
+    };
+    const say = t => { $('dStatus').textContent = t; };
+
+    // ---- relógio do vídeo ----
+    const fmt = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+    let t0 = performance.now(), total = 32;
+    (function tick() {
+      const s = (performance.now() - t0) / 1000;
+      $('dTime').textContent = fmt(Math.min(s, total));
+      $('dLive').textContent = 'REC ' + String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+      $('dProg').style.width = Math.min(100, s / total * 100) + '%';
+      requestAnimationFrame(tick);
+    })();
+
+    let Y = 1, M = 0;
+    setSel(yBtn, Y); setSel(mBtn, M);
+    now = data(YRS[Y], M); paint(now);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { say('Filtro: ' + MES_L[M] + '/' + YRS[Y]); return; }
+
+    const steps = [['m', 1], ['m', 2], ['hover', 0], ['m', 3], ['m', 4], ['y', 0], ['m', 0], ['m', 2], ['hover', 0], ['y', 1], ['m', 0]];
+    (async function loop() {
+      await sleep(800);
+      for (;;) {
+        t0 = performance.now();
+        for (const [k, v] of steps) {
+          if (k === 'm') {
+            const b = mBtn[v];
+            say('Selecionando o mês: ' + MES_L[v]);
+            await moveTo(b.cx, b.cy); await click();
+            M = v; setSel(mBtn, M);
+            say('Filtro aplicado: ' + MES_L[M] + '/' + YRS[Y] + ' · indicadores atualizados');
+            await go(data(YRS[Y], M)); await sleep(1300);
+          } else if (k === 'y') {
+            const b = yBtn[v];
+            say('Trocando o ano para ' + YRS[v]);
+            await moveTo(b.cx, b.cy); await click();
+            Y = v; setSel(yBtn, Y);
+            say('Filtro aplicado: ' + MES_L[M] + '/' + YRS[Y] + ' · indicadores atualizados');
+            await go(data(YRS[Y], M)); await sleep(1300);
+          } else {
+            const d = now, top = d.pracas.indexOf(Math.max(...d.pracas));
+            say('Analisando: ' + PRA[top] + ' concentra o maior prejuízo do período');
+            await moveTo(394 + 90, bars[top].cy, 700);
+            bars[top].rc.setAttribute('fill', '#B91C1C');
+            await sleep(1600);
+            bars[top].rc.setAttribute('fill', '#DC2626');
+          }
+        }
+        total = Math.round((performance.now() - t0) / 1000);
+        $('dTot').textContent = fmt(total);
       }
     })();
   })();
