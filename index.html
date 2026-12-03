@@ -918,9 +918,8 @@
   })();
 
   // Lead form → e-mail via FormSubmit (https://formsubmit.co)
-  // Para trocar o destino, altere LEAD_EMAIL. Após ativar o FormSubmit, você pode
-  // substituir o e-mail pelo código aleatório que eles enviam, para não expor o endereço.
-  const LEAD_EMAIL = 'cleberoscar1@hotmail.com';
+  // Código do FormSubmit (apelido do e-mail de destino; o endereço real não fica exposto).
+  const LEAD_EMAIL = '42036fe0753293516673bd5b223372ec';
   const form = document.getElementById('leadForm');
   form.addEventListener('submit', async e => {
     e.preventDefault();
